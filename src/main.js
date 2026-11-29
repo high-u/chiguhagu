@@ -50,6 +50,8 @@ Alpine.data('app', () => ({
 
   async start() {
     this.started = true;
+    // iOS/iPadOS では Web Audio が消音モードで無音になるため、再生カテゴリを指定する
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
     audioCtx = new AudioContext();
     await loadAll();
     this.ready = true;
