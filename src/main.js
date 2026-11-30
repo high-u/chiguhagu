@@ -60,6 +60,7 @@ Alpine.data('app', () => ({
   async speak() {
     this.ready = false;
     clearTimeout(clearTimer);
+    if (audioCtx.state !== 'running') audioCtx.resume();
     const sentence = makeSentence();
     const { wave } = await tts.speakText(ort, session, jp, meta, sentence, { pitchRange: 0.5 });
     const buffer = audioCtx.createBuffer(1, wave.length, meta.sample_rate);
