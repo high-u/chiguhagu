@@ -4,6 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>chiguhagu</title>
+  <meta name="description" content="「いつ」「どこで」「誰が」「何を」「どうする」をランダムにつなげてしゃべる">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chiguhagu.the5203.com/">
+  <meta property="og:title" content="chiguhagu">
+  <meta property="og:description" content="「いつ」「どこで」「誰が」「何を」「どうする」をランダムにつなげてしゃべる">
+  <meta property="og:image" content="https://chiguhagu.the5203.com/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="chiguhagu">
+  <meta name="twitter:description" content="「いつ」「どこで」「誰が」「何を」「どうする」をランダムにつなげてしゃべる">
+  <meta name="twitter:image" content="https://chiguhagu.the5203.com/ogp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;800&display=swap" rel="stylesheet">
@@ -14,39 +27,25 @@
 
   <main class="notice" x-show="!started">
     <h1>chiguhagu</h1>
-    <p>「いつ」「どこで」「誰が」「何を」「どうした」をランダムにつなげて、声でお話しするアプリです。</p>
+    <p>「いつ」「どこで」「誰が」「何を」「どうする」をランダムにつなげてしゃべるアプリです。</p>
 
     <h2>はじめる前に</h2>
 
     <h3>ダウンロードについて</h3>
     <p>「開始」を押すと、音声合成に使うモデルや辞書など、合わせて約82MBのデータをダウンロードします。</p>
     <ul>
-      <li>音声合成モデル（約22MB）：Hugging Face からダウンロードします</li>
-      <li>読みとアクセントを調べる辞書（約44MB）、音声合成に使うプログラム（約16MB）：このサイトからダウンロードします</li>
+      <li>音声合成モデル（約22MB）：Hugging Face からダウンロードします。</li>
+      <li>読みとアクセントを調べる辞書（約44MB）、音声合成に使うプログラム（約16MB）：本サイトからダウンロードします。</li>
     </ul>
     <p>音声は、お使いのブラウザの中で合成します。</p>
 
-    <h3>文章について</h3>
-    <p>不快な印象を与える表現にならないよう、使用する語句には配慮しています。ただし、文章はランダムに作られるため、意味のちぐはぐな文章や、思いがけない文章になることがあります。</p>
-    <p>ランダムに作られる文章に耐性がない方は、この先に進まないでください。</p>
-    <p>文章の内容は、すべて作り話です。</p>
+    <h3>ランダムに生成される文章について</h3>
+    <p>不快な印象を与える表現にならないよう、使用する語句には配慮しています。ただし、文章はランダムに作られるため、思いがけない文章になることがあります。</p>
+    <p>ランダムに作られる文章を楽しめる方のみ『開始』ボタンより進んでください。</p>
 
-    <h3>音声の利用について</h3>
-    <p>出力した音声を、次の目的で使用することを禁止します。</p>
-    <ul>
-      <li>人を批判・攻撃すること。「批判・攻撃」の定義は、<a href="https://tyc.rei-yumesaki.net/about/terms/#condition3" target="_blank" rel="noopener">つくよみちゃんキャラクターライセンス</a>に準じます</li>
-      <li>特定の政治的立場・宗教・思想への賛同または反対を呼びかけること</li>
-      <li>刺激の強い表現をゾーニングなしで公開すること</li>
-      <li>他者に対して二次利用を許可する形で公開すること（出力した音声を素材として配布・販売する、出力した音声を用いて新たな音声合成ソフト類を作り他者に使用させるなど、つくよみちゃん（CV.夢前黎）の声質を他者が利用できるようにする行為全般を含みます）</li>
-      <li>音声合成モデル「Tiny Voca Japanese」の<a href="https://huggingface.co/ayousanz/tiny-voca-ja-tsukuyomi-chan/blob/main/LICENSE" target="_blank" rel="noopener">利用条件</a>に違反すること</li>
-    </ul>
+    <p class="go"><button type="button" @click="start">開始</button></p>
 
     <h2>利用しているもの</h2>
-
-    <h3>音声</h3>
-    <p>本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。</p>
-    <p><strong>つくよみちゃんコーパス（CV.夢前黎）</strong><br><a href="https://tyc.rei-yumesaki.net/material/corpus/" target="_blank" rel="noopener">https://tyc.rei-yumesaki.net/material/corpus/</a></p>
-    <p>つくよみちゃんコーパスに由来する部分の取り扱いは、<a href="https://tyc.rei-yumesaki.net/material/corpus/#terms3" target="_blank" rel="noopener">つくよみちゃんコーパスの利用規約</a>に従ってください。<br>このアプリは非公式のもので、公式製品でも公式監修でもありません。</p>
 
     <h3>音声合成</h3>
     <ul>
@@ -56,14 +55,28 @@
       <li>辞書：naist-jdic（jpreprocess 用。修正BSDライセンスなど）</li>
       <li>実行環境：<a href="https://www.npmjs.com/package/onnxruntime-web" target="_blank" rel="noopener">ONNX Runtime Web</a>（MIT）</li>
     </ul>
+    <p>音声合成モデルには、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が公開している<strong>つくよみちゃんコーパス（CV.夢前黎）</strong>（<a href="https://tyc.rei-yumesaki.net/material/corpus/" target="_blank" rel="noopener">https://tyc.rei-yumesaki.net/material/corpus/</a>）が使用されています。<br>つくよみちゃんコーパスに由来する部分の取り扱いは、<a href="https://tyc.rei-yumesaki.net/material/corpus/#terms3" target="_blank" rel="noopener">つくよみちゃんコーパスの利用規約</a>に従ってください。このアプリは非公式のもので、公式製品でも公式監修でもありません。</p>
+
+    <h3>音声の利用について</h3>
+    <p>出力した音声を、次の目的で使用することを禁止します。</p>
+    <ul>
+      <li>人を批判・攻撃すること。「批判・攻撃」の定義は、<a href="https://tyc.rei-yumesaki.net/about/terms/#condition3" target="_blank" rel="noopener">つくよみちゃんキャラクターライセンス</a>に準じます。</li>
+      <li>特定の政治的立場・宗教・思想への賛同または反対を呼びかけること。</li>
+      <li>刺激の強い表現をゾーニングなしで公開すること。</li>
+      <li>他者に対して二次利用を許可する形で公開すること（出力した音声を素材として配布・販売する、出力した音声を用いて新たな音声合成ソフト類を作り他者に使用させるなど、つくよみちゃん（CV.夢前黎）の声質を他者が利用できるようにする行為全般を含みます）。</li>
+      <li>音声合成モデル「Tiny Voca Japanese」の<a href="https://huggingface.co/ayousanz/tiny-voca-ja-tsukuyomi-chan/blob/main/LICENSE" target="_blank" rel="noopener">利用条件</a>に違反すること。</li>
+    </ul>
 
     <h3>言葉の一覧</h3>
     <ul>
-      <li>国立国語研究所「<a href="https://mmsrv.ninjal.ac.jp/brfvep/" target="_blank" rel="noopener">教育基本語彙データベース（2009年版B）</a>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）から語を選び、加工して使用しています</li>
-      <li>東北大学 乾・岡崎研究室「<a href="https://www.cl.ecei.tohoku.ac.jp/Open_Resources-Japanese_Sentiment_Polarity_Dictionary.html" target="_blank" rel="noopener">日本語評価極性辞書</a>」を、ネガティブな言葉を除くために使用しています</li>
+      <li>国立国語研究所「<a href="https://mmsrv.ninjal.ac.jp/brfvep/" target="_blank" rel="noopener">教育基本語彙データベース（2009年版B）</a>」（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）から語を選び、加工して使用しています。</li>
+      <li>東北大学 乾・岡崎研究室「<a href="https://www.cl.ecei.tohoku.ac.jp/Open_Resources-Japanese_Sentiment_Polarity_Dictionary.html" target="_blank" rel="noopener">日本語評価極性辞書</a>」を、ネガティブな言葉を除くために使用しています。</li>
     </ul>
 
-    <p class="go"><button type="button" @click="start">開始</button></p>
+    <h3>画像</h3>
+    <ul>
+      <li>SVG Repo「<a href="https://www.svgrepo.com/svg/56565/child-face" target="_blank" rel="noopener">Child Face</a>」（SVG Repo License）を加工して使用しています。</li>
+    </ul>
   </main>
 
   <main class="talk" x-show="started" x-cloak>
