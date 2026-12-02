@@ -35,7 +35,7 @@ button:disabled { opacity: .3; cursor: default; }
   padding: 2rem 1.25rem 4rem;
   overflow-wrap: anywhere;
 }
-.notice .go { margin-top: 3rem; text-align: center; }
+.notice .go { margin: 3rem 0; text-align: center; }
 
 .talk {
   min-height: 100dvh;
